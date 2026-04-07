@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "id": "3c81a2ef-9481-48b4-996e-75ccab3ffbb1",
+  "version": "1.0.0",
+  "name": {
+    "short": "Attachment Warning",
+    "full": "Attachment Recipient Warning"
+  },
+  "description": {
+    "short": "Warns users to verify recipients when attaching files.",
+    "full": "Displays a warning when a user sends an email with an attachment, prompting them to confirm recipients are authorised."
+  },
+  "developer": {
+    "name": "Joshua Davis",
+    "websiteUrl": "https://github.com/LonestarY/outlook-attachment-confirmer",
+    "privacyUrl": "https://github.com/LonestarY/outlook-attachment-confirmer",
+    "termsOfUseUrl": "https://github.com/LonestarY/outlook-attachment-confirmer"
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#0078D4",
+  "extensions": [
+    {
+      "requirements": {
+        "scopes": ["mail"],
+        "capabilities": [
+          {
+            "name": "Mailbox",
+            "minVersion": "1.12"
+          }
+        ]
+      },
+      "runtimes": [
+        {
+          "requirements": {
+            "capabilities": [
+              {
+                "name": "Mailbox",
+                "minVersion": "1.12"
+              }
+            ]
+          },
+          "id": "CommandsRuntime",
+          "type": "general",
+          "code": {
+            "page": "https://github.com/LonestarY/outlook-attachment-confirmer/commands.html",
+            "script": "https://github.com/LonestarY/outlook-attachment-confirmer/commands.js"
+          },
+          "lifetime": "short",
+          "actions": [
+            {
+              "id": "onMessageSendHandler",
+              "type": "executeFunction",
+              "displayName": "onMessageSendHandler"
+            }
+          ]
+        }
+      ],
+      "autoRunEvents": [
+        {
+          "requirements": {
+            "capabilities": [
+              {
+                "name": "Mailbox",
+                "minVersion": "1.12"
+              }
+            ]
+          },
+          "events": [
+            {
+              "type": "messageSending",
+              "actionId": "onMessageSendHandler",
+              "options": {
+                "sendMode": "softBlock"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "validDomains": [
+    "LonestarY.github.io"
+  ]
+}
